@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hoạt động 3: Tính chất đại lượng tỉ lệ nghịch</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- KaTeX -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
+        .math-font { font-family: 'Noto Serif', serif; }
+        .animate-in { animation: fadeIn 0.6s ease-out forwards; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .input-correct { border-color: #4ade80 !important; background-color: #f0fdf4 !important; color: #166534 !important; }
+        .input-wrong { border-color: #fb7185 !important; background-color: #fff1f2 !important; }
+        .btn-active { background-color: #e11d48 !important; color: white !important; border-color: #e11d48 !important; }
+        .cornell-shadow { box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1); }
+    </style>
+</head>
+<body class="p-4 md:p-6 text-slate-700">
+
+    <div id="app" class="max-w-5xl mx-auto space-y-8">
+        
+        <!-- HEADER -->
+        <div class="bg-white rounded-3xl shadow-sm border border-blue-100 p-6 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-4 text-blue-600">
+                <div class="bg-blue-50 p-2 rounded-xl">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                </div>
+                <div>
+                    <h1 class="text-lg font-black uppercase tracking-tight">Hoạt động 3</h1>
+                    <p class="text-[10px] font-bold text-slate-400">Khám phá tính chất tỉ lệ nghịch</p>
+                </div>
+            </div>
+            
+            <div class="bg-rose-600 px-6 py-3 rounded-2xl shadow-lg border-b-4 border-rose-800">
+                 <p class="text-base font-black text-white uppercase tracking-wider flex items-center justify-center gap-3">
+                    <svg class="w-5 h-5 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                    x và y là hai đại lượng tỉ lệ nghịch
+                 </p>
+            </div>
+        </div>
+
+        <!-- 1. TABLE -->
+        <div class="bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden">
+            <div class="p-4 bg-slate-800 text-white flex justify-between items-center text-xs font-bold uppercase tracking-widest">
+                <span>1. Điền giá trị thích hợp</span>
+                <span class="text-[9px] bg-white/10 px-2 py-0.5 rounded italic">Có thể dùng phân số như 10/3</span>
+            </div>
+
+            <div class="p-6 space-y-6">
+                <div class="overflow-x-auto rounded-2xl border border-slate-100 bg-slate-50">
+                    <table class="w-full text-center border-collapse">
+                        <thead>
+                          <tr class="text-slate-400 text-[10px] font-black uppercase italic">
+                            <th class="p-4 border-b border-r border-slate-200">Biến x</th>
+                            <td class="p-4 border-b border-slate-200 font-bold text-sm">x₁ = 1</td>
+                            <td class="p-4 border-b border-slate-200 font-bold text-sm">x₂ = 2</td>
+                            <td class="p-4 border-b border-slate-200 font-bold text-sm">x₃ = 3</td>
+                            <td class="p-4 border-b border-slate-200 font-bold text-sm">x₄ = 4</td>
+                            <td class="p-4 border-b border-slate-200 font-bold text-sm">x₅ = 5</td>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr class="text-slate-700">
+                            <th class="p-4 border-r border-slate-100 text-[10px] font-black uppercase italic">Biến y</th>
+                            <td class="p-4 font-black text-blue-600 text-base">y₁ = 10</td>
+                            <td class="p-4"><input id="y2" type="text" class="w-14 p-1.5 border-2 border-slate-200 rounded-lg text-center font-bold text-sm focus:border-blue-500 outline-none" placeholder="?"></td>
+                            <td class="p-4"><input id="y3" type="text" class="w-14 p-1.5 border-2 border-slate-200 rounded-lg text-center font-bold text-sm focus:border-blue-500 outline-none" placeholder="?"></td>
+                            <td class="p-4"><input id="y4" type="text" class="w-14 p-1.5 border-2 border-slate-200 rounded-lg text-center font-bold text-sm focus:border-blue-500 outline-none" placeholder="?"></td>
+                            <td class="p-4"><input id="y5" type="text" class="w-14 p-1.5 border-2 border-slate-200 rounded-lg text-center font-bold text-sm focus:border-blue-500 outline-none" placeholder="?"></td>
+                          </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="flex flex-col sm:flex-row items-center justify-between gap-4 bg-blue-50/50 p-4 rounded-xl border border-blue-100">
+                    <div class="flex items-center gap-3">
+                       <span class="font-bold text-blue-800 text-xs uppercase">Hệ số a = </span>
+                       <input id="input-a" type="text" class="w-16 p-1.5 border-2 border-blue-200 rounded-lg text-center font-black text-lg text-blue-600 focus:border-blue-500 outline-none" placeholder="?">
+                    </div>
+                    <button onclick="checkStep1()" class="w-full sm:w-auto bg-blue-600 hover:bg-blue-700 text-white font-black py-3 px-8 rounded-xl shadow-md transition-all uppercase text-[10px] tracking-widest flex items-center justify-center gap-2 border-b-4 border-blue-800">
+                        Xác nhận bảng số liệu
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. OBSERVATION -->
+        <div id="observation-section" class="hidden bg-white p-8 rounded-3xl shadow-xl border-2 border-rose-100 space-y-6 text-center animate-in">
+            <h4 class="text-base font-black text-slate-800 uppercase tracking-tight flex items-center justify-center gap-2 italic">
+                <svg class="w-5 h-5 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-4v4l2 2"></path></svg>
+                2. Nhận xét quy luật Tích x . y
+            </h4>
+            <p class="text-sm font-medium text-slate-500 italic">Em thấy tích của $x$ và $y$ tương ứng có đặc điểm gì?</p>
+            
+            <div class="flex flex-col sm:flex-row gap-3 justify-center max-w-lg mx-auto">
+              <button id="obs-true" onclick="selectObs(true)" class="flex-1 py-3 px-4 border-2 border-slate-200 rounded-xl font-bold uppercase text-[9px] tracking-widest transition-all text-slate-400 hover:border-rose-300">Tích LUÔN KHÔNG ĐỔI (bằng a)</button>
+              <button id="obs-false" onclick="selectObs(false)" class="flex-1 py-3 px-4 border-2 border-slate-200 rounded-xl font-bold uppercase text-[9px] tracking-widest transition-all text-slate-400 hover:border-rose-300">Tích thay đổi liên tục</button>
+            </div>
+
+            <button onclick="checkStep2()" class="bg-rose-500 hover:bg-rose-600 text-white font-black py-4 px-12 rounded-xl shadow-md transition-all uppercase text-[10px] tracking-widest flex items-center justify-center gap-2 mx-auto border-b-4 border-rose-800">
+                Xác nhận nhận xét
+            </button>
+        </div>
+
+        <!-- 3. CORNELL NOTES -->
+        <div id="cornell-section" class="hidden space-y-8 animate-in pb-12">
+            <div class="bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden">
+              <div class="p-4 md:p-6 bg-slate-100">
+                <div class="bg-white border border-slate-300 cornell-box flex flex-col font-serif cornell-shadow">
+                  
+                  <div class="p-6 border-b-2 border-slate-200 text-center bg-slate-50/50">
+                    <h2 class="text-xl font-black text-slate-900 border-b-4 border-rose-500 inline-block px-4 pb-0.5 uppercase tracking-tighter italic">TÍNH CHẤT ĐẠI LƯỢNG TỈ LỆ NGHỊCH</h2>
+                  </div>
+
+                  <div class="flex flex-1">
+                    <!-- CUES -->
+                    <div class="w-1/3 border-r-2 border-slate-200 p-6 bg-slate-50/30 font-sans shrink-0">
+                      <div class="space-y-8">
+                        <div class="bg-blue-600 text-white p-2 rounded text-center text-[8px] uppercase font-black italic tracking-widest">Tính chất Đại lượng tỉ lệ nghịch</div>
+                        <div class="space-y-12 pt-4">
+                           <div class="space-y-2">
+                              <p class="text-[9px] font-black text-blue-500 uppercase tracking-tighter">1. Tính chất tích hai số</p>
+                              <div class="h-0.5 bg-blue-100 w-full"></div>
+                           </div>
+                           <div class="space-y-2">
+                              <p class="text-[9px] font-black text-rose-500 uppercase tracking-tighter">2. Tính chất tỉ số</p>
+                              <div class="h-0.5 bg-rose-100 w-full"></div>
+                           </div>
+                        </div>
+                      </div>
+                      <div class="bg-white p-4 rounded-xl border border-dashed border-rose-200 mt-40">
+                         <p class="text-[9px] font-black text-rose-500 uppercase mb-2">Mẹo nhớ</p>
+                         <p class="text-[10px] font-bold text-slate-600 italic">"Tỉ số x bằng nghịch đảo tỉ số y."</p>
+                      </div>
+                    </div>
+
+                    <!-- NOTES -->
+                    <div class="flex-1 p-6 space-y-8 bg-white font-sans text-slate-800 text-xs">
+                      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                         <h5 class="text-[9px] font-black text-slate-400 uppercase tracking-widest">Ghi vào vở</h5>
+                         <div class="flex items-center gap-2 bg-rose-500 text-white px-3 py-1 rounded-full font-black text-[9px] animate-pulse italic">
+                            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+                            CHÉP BÀI
+                         </div>
+                      </div>
+
+                      <div class="space-y-8">
+                        <p class="font-bold text-slate-400 italic text-base">Nếu y và x tỉ lệ nghịch với nhau thì:</p>
+                        
+                        <div class="rounded-xl border border-slate-200 overflow-hidden shadow-md max-w-xs mx-auto bg-slate-50">
+                           <table class="w-full text-center text-sm">
+                              <tr class="bg-slate-100 font-bold border-b border-slate-200 italic">
+                                 <td class="p-3 border-r border-slate-200 text-blue-600">x</td>
+                                 <td class="p-3 border-r border-slate-200">$x_1$</td>
+                                 <td class="p-3 border-r border-slate-200">$x_2$</td>
+                                 <td class="p-3 italic text-slate-300">...</td>
+                              </tr>
+                              <tr class="font-bold text-blue-700 bg-white italic">
+                                 <td class="p-3 border-r border-slate-200 bg-slate-50/50 text-blue-600">y</td>
+                                 <td class="p-3 border-r border-slate-200">$y_1$</td>
+                                 <td class="p-3 border-r border-slate-200">$y_2$</td>
+                                 <td class="p-3 italic text-slate-300">...</td>
+                              </tr>
+                           </table>
+                        </div>
+
+                        <div class="space-y-6">
+                           <div class="p-4 rounded-xl bg-slate-50 border border-slate-100 shadow-inner relative overflow-hidden text-center">
+                              <div class="absolute top-0 left-0 w-1 h-full bg-rose-500"></div>
+                              <p class="font-black text-[11px] text-slate-900 uppercase underline decoration-rose-200 underline-offset-4 mb-2">a) Tích không đổi:</p>
+                              <div class="font-black text-blue-600 text-xl font-serif italic py-1">
+                                 $x_1 \cdot y_1 = x_2 \cdot y_2 = ... = a$
+                              </div>
+                           </div>
+
+                           <div class="p-4 rounded-xl bg-slate-50 border border-slate-100 shadow-inner relative overflow-hidden text-center">
+                              <div class="absolute top-0 left-0 w-1 h-full bg-blue-500"></div>
+                              <p class="font-black text-[11px] text-slate-900 uppercase underline decoration-blue-200 underline-offset-4 mb-2">b) Tỉ số nghịch đảo:</p>
+                              <div class="font-black text-blue-600 text-xl flex justify-center items-center gap-8 font-serif italic">
+                                 <div class="flex flex-col items-center">
+                                    <span class="border-b-2 border-blue-600 px-2 pb-0.5">$x_1$</span>
+                                    <span>$x_2$</span>
+                                 </div>
+                                 <span class="text-3xl text-slate-300 font-sans font-normal">=</span>
+                                 <div class="flex flex-col items-center">
+                                    <span class="border-b-2 border-blue-600 px-2 pb-0.5">$y_2$</span>
+                                    <span>$y_1$</span>
+                                 </div>
+                              </div>
+                           </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mt-6 flex items-center gap-3 text-slate-400 justify-center font-black text-[10px] uppercase tracking-widest pb-4 italic">
+                  <svg class="w-6 h-6 text-rose-500 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M13 5l7 7-7 7M5 5l7 7-7 7"></path></svg>
+                  Chép bài xong, hãy thám mã các ví dụ sau nhé!
+                </div>
+              </div>
+
+              <!-- VÍ DỤ CỦNG CỐ -->
+              <div class="bg-slate-900 p-8 md:p-10 rounded-b-3xl text-white">
+                <h3 class="text-xs font-black uppercase tracking-[0.3em] mb-8 flex items-center gap-3 border-b border-white/10 pb-4">
+                    <svg class="w-6 h-6 text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>
+                    Ví dụ củng cố:
+                </h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                  <!-- Ví dụ 1 -->
+                  <div class="space-y-4 bg-white/5 p-5 rounded-2xl border border-white/10 backdrop-blur-sm relative group">
+                    <p class="text-xs font-bold text-rose-300 italic mb-2 flex items-center gap-2">
+                        <span class="w-1.5 h-1.5 bg-rose-400 rounded-full"></span> Ví dụ 1
+                    </p>
+                    <p class="text-sm font-medium leading-relaxed">Cho x và y tỉ lệ nghịch. Biết a = 40. Nếu x = 8 thì y bằng bao nhiêu?</p>
+                    <div class="flex gap-2">
+                      <input id="p1" type="text" class="flex-1 p-2 bg-white rounded-lg text-slate-900 font-black text-xl outline-none text-center shadow-inner" placeholder="...">
+                      <button onclick="checkPractice(1, '5')" class="bg-blue-500 hover:bg-blue-600 px-4 rounded-lg font-black uppercase text-[9px] border-b-4 border-blue-800 transition-all active:scale-95">Check</button>
+                    </div>
+                    <div id="fb1" class="hidden text-[11px] p-3 rounded-lg border-2 animate-in mt-2"></div>
+                  </div>
+
+                  <!-- Ví dụ 2 -->
+                  <div class="space-y-4 bg-white/5 p-5 rounded-2xl border border-white/10 backdrop-blur-sm relative group">
+                    <p class="text-xs font-bold text-blue-300 italic mb-2 flex items-center gap-2">
+                        <span class="w-1.5 h-1.5 bg-blue-400 rounded-full"></span> Ví dụ 2
+                    </p>
+                    <p class="text-sm font-medium leading-relaxed">Điền tỉ số thích hợp vào dấu ?: $x_1/x_2 = 3/1 \rightarrow y_2/y_1 = ?$</p>
+                    <div class="flex gap-2">
+                      <input id="p2" type="text" class="flex-1 p-2 bg-white rounded-lg text-slate-900 font-black text-xl outline-none text-center shadow-inner" placeholder="...">
+                      <button onclick="checkPractice(2, '1/3')" class="bg-rose-500 hover:bg-rose-600 px-4 rounded-lg font-black uppercase text-[9px] border-b-4 border-rose-800 transition-all active:scale-95">Check</button>
+                    </div>
+                    <div id="fb2" class="hidden text-[11px] p-3 rounded-lg border-2 animate-in mt-2"></div>
+                  </div>
+                </div>
+                <div class="mt-6 text-center text-white/30 text-[9px] uppercase font-bold tracking-widest italic">Hãy ghi cả 2 ví dụ này vào vở sau khi hoàn thành nhé!</div>
+              </div>
+            </div>
+        </div>
+
+        <div class="text-center p-6 opacity-40 text-[9px] font-black uppercase tracking-[0.5em]">
+          Phòng thí nghiệm Toán học 7 • Khám phá tri thức vũ trụ
+        </div>
+    </div>
+
+    <script>
+        // Logic validation
+        const answers = { y2: '5', y3: '10/3', y4_1: '5/2', y4_2: '2.5', y5: '2', a: '10' };
+        let selectedObs = null;
+
+        function checkStep1() {
+            const y2 = document.getElementById('y2').value.trim();
+            const y3 = document.getElementById('y3').value.trim();
+            const y4 = document.getElementById('y4').value.trim();
+            const y5 = document.getElementById('y5').value.trim();
+            const a = document.getElementById('input-a').value.trim();
+
+            const isY2 = y2 === answers.y2;
+            const isY3 = y3 === answers.y3;
+            const isY4 = (y4 === answers.y4_1 || y4 === answers.y4_2);
+            const isY5 = y5 === answers.y5;
+            const isA = a === answers.a;
+
+            if (isY2 && isY3 && isY4 && isY5 && isA) {
+                document.getElementById('observation-section').classList.remove('hidden');
+                document.getElementById('observation-section').scrollIntoView({ behavior: 'smooth' });
+                // Mark correct inputs
+                ['y2', 'y3', 'y4', 'y5', 'input-a'].forEach(id => document.getElementById(id).classList.add('input-correct'));
+            } else {
+                alert("Kết quả chưa đúng. Em hãy tính tích x.y ở các cột xem quy luật là gì nhé!");
+            }
+        }
+
+        function selectObs(choice) {
+            selectedObs = choice;
+            document.getElementById('obs-true').className = `flex-1 py-4 px-6 border-2 rounded-2xl font-bold uppercase text-[9px] tracking-widest transition-all ${choice === true ? 'border-rose-500 bg-rose-50 text-rose-600 shadow-md' : 'border-slate-100 bg-slate-50 text-slate-400'}`;
+            document.getElementById('obs-false').className = `flex-1 py-4 px-6 border-2 rounded-2xl font-bold uppercase text-[9px] tracking-widest transition-all ${choice === false ? 'border-rose-500 bg-rose-50 text-rose-600 shadow-md' : 'border-slate-100 bg-slate-50 text-slate-400'}`;
+        }
+
+        function checkStep2() {
+            if (selectedObs === true) {
+                document.getElementById('cornell-section').classList.remove('hidden');
+                document.getElementById('cornell-section').scrollIntoView({ behavior: 'smooth' });
+                renderMath();
+            } else if (selectedObs === false) {
+                alert("Hãy quan sát kỹ tích x.y, nó có thay đổi không?");
+            } else {
+                alert("Chọn một nhận xét để tiếp tục!");
+            }
+        }
+
+        function checkPractice(num, correct) {
+            const val = document.getElementById('p' + num).value.trim();
+            const fb = document.getElementById('fb' + num);
+            fb.classList.remove('hidden');
+            
+            if (val === correct) {
+                fb.innerHTML = num === 1 
+                    ? "✨ Tuyệt vời! Vì tích x.y = 40 nên y = 40 : 8 = 5. Làm tốt lắm!" 
+                    : "🎯 Rất sắc sảo! Tỉ số của y luôn nghịch đảo tỉ số x. Em nắm rất chắc bài!";
+                fb.className = "text-[11px] p-3 rounded-lg border-2 mt-2 bg-green-500/20 text-green-300 border-green-500/30";
+            } else {
+                fb.innerHTML = num === 1
+                    ? "❌ Thử lại nào! Hãy nhớ tích x.y không đổi (bằng 40). Lấy 40 : 8 sẽ ra y."
+                    : "❌ Sai rồi! Theo tính chất 2, tỉ số y nghịch đảo với tỉ số x. Nếu x tăng 3 lần thì y giảm 3 lần.";
+                fb.className = "text-[11px] p-3 rounded-lg border-2 mt-2 bg-rose-500/20 text-rose-300 border-rose-500/30";
+            }
+        }
+
+        function renderMath() {
+            renderMathInElement(document.body, {
+                delimiters: [
+                    {left: "$$", right: "$$", display: true},
+                    {left: "$", right: "$", display: false}
+                ],
+                throwOnError: false
+            });
+        }
+
+        window.onload = function() {
+            renderMath();
+        }
+    </script>
+</body>
+</html>
